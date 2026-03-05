@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseNet — твоя соцмережа</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">PulseNet</div>
+      <input id="searchInput" type="search" placeholder="Пошук людей або постів..." />
+      <button id="themeToggle" class="ghost">🌙 Тема</button>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar card">
+        <img class="avatar" src="https://api.dicebear.com/7.x/thumbs/svg?seed=Olena" alt="avatar" />
+        <h2>Олена</h2>
+        <p class="muted">@olena.dev</p>
+        <ul>
+          <li>👥 326 підписників</li>
+          <li>📝 18 постів</li>
+          <li>⭐ 124 лайків</li>
+        </ul>
+      </aside>
+
+      <section class="feed">
+        <article class="card composer">
+          <h1>Створи новий пост</h1>
+          <form id="postForm">
+            <input id="authorInput" type="text" placeholder="Твоє імʼя" required />
+            <textarea id="contentInput" rows="4" maxlength="280" placeholder="Що нового?" required></textarea>
+            <div class="composer-footer">
+              <small id="charCount">0/280</small>
+              <button type="submit">Опублікувати</button>
+            </div>
+          </form>
+        </article>
+
+        <section id="posts" class="posts"></section>
+      </section>
+
+      <aside class="trending card">
+        <h3>У тренді</h3>
+        <ol>
+          <li>#frontend</li>
+          <li>#ukraine</li>
+          <li>#opensource</li>
+          <li>#career</li>
+        </ol>
+      </aside>
+    </main>
+
+    <template id="postTemplate">
+      <article class="card post">
+        <div class="post-head">
+          <strong class="post-author"></strong>
+          <span class="muted post-date"></span>
+        </div>
+        <p class="post-content"></p>
+        <div class="post-actions">
+          <button class="like-btn">❤️ <span>0</span></button>
+          <button class="comment-btn">💬 Коментувати</button>
+        </div>
+        <div class="comments"></div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
